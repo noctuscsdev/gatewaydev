@@ -16,15 +16,20 @@ jobs:
       - uses: superfly/flyctl-actions/setup-flyctl@master
 
       - name: Buat app (dilewati jika sudah ada)
-        run: flyctl apps create ubuntu-me || true
+        run: flyctl apps create projectdev || true
 
       - name: Buat volume (dilewati jika sudah ada)
         run: |
-          flyctl volumes list -a ubuntu-me | grep -q vps_data || \
-          flyctl volumes create vps_data --size 30 --region sin --yes -a ubuntu-me
+          flyctl volumes list -a projectdev | grep -q vps_data || \
+          flyctl volumes create vps_data --size 30 --region sin --yes -a projectdev
+
+      - name: Alokasi IP (dilewati jika sudah ada)
+        run: |
+          flyctl ips list -a projectdev | grep -Eq '^v4\s+public' || flyctl ips allocate-v4 --yes -a projectdev
+          flyctl ips list -a projectdev | grep -Eq '^v6' || flyctl ips allocate-v6 -a projectdev
 
       - name: Set root password
-        run: flyctl secrets set ROOT_PASSWORD="$ROOT_PASSWORD" --stage -a ubuntu-me
+        run: flyctl secrets set ROOT_PASSWORD="$ROOT_PASSWORD" --stage -a projectdev
         env:
           ROOT_PASSWORD: ${{ secrets.ROOT_PASSWORD }}
 
