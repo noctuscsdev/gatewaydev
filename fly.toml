@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for fraystats on 2026-12-29T03:47:38Z
+# fly.toml app configuration file generated for routerapi on 2026-12-29T09:53:18Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'fraystats'
+app = 'routerapi'
 primary_region = 'sin'
 
 [build]
