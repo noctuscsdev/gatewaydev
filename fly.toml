@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for routerapi on 2026-12-29T09:53:18Z
+# fly.toml app configuration file generated for scanbug on 2026-12-29T12:32:01Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'routerapi'
+app = 'scanbug'
 primary_region = 'sin'
 
 [build]
@@ -30,6 +30,6 @@ primary_region = 'sin'
     port = 2222
 
 [[vm]]
-  memory = '8gb'
+  memory = '16gb'
   cpu_kind = 'performance'
   cpus = 4
