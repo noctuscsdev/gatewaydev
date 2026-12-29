@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for xclow on 2026-12-29T02:03:28Z
+# fly.toml app configuration file generated for webbuilder on 2026-12-29T02:13:42Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'xclow'
+app = 'webbuilder'
 primary_region = 'sin'
 
 [build]
@@ -30,6 +30,6 @@ primary_region = 'sin'
     port = 2222
 
 [[vm]]
-  memory = '16gb'
+  memory = '8gb'
   cpu_kind = 'performance'
   cpus = 4
