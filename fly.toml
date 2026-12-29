@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for applanchuer on 2026-12-29T03:18:18Z
+# fly.toml app configuration file generated for fraystats on 2026-12-29T03:47:38Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'applanchuer'
+app = 'fraystats'
 primary_region = 'sin'
 
 [build]
