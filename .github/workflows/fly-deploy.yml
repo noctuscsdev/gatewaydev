@@ -1,0 +1,32 @@
+name: Fly Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    concurrency: deploy-group
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Buat app (dilewati jika sudah ada)
+        run: flyctl apps create ubuntu-me || true
+
+      - name: Buat volume (dilewati jika sudah ada)
+        run: |
+          flyctl volumes list -a ubuntu-me | grep -q vps_data || \
+          flyctl volumes create vps_data --size 30 --region sin --yes -a ubuntu-me
+
+      - name: Set root password
+        run: flyctl secrets set ROOT_PASSWORD="$ROOT_PASSWORD" --stage -a ubuntu-me
+        env:
+          ROOT_PASSWORD: ${{ secrets.ROOT_PASSWORD }}
+
+      - name: Deploy
+        run: flyctl deploy --remote-only --ha=false
