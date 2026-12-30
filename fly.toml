@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for scanbug on 2026-12-29T12:32:01Z
+# fly.toml app configuration file generated for gatewaydev-y7bgaq on 2026-12-30T04:57:52Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'scanbug'
+app = 'gatewaydev-y7bgaq'
 primary_region = 'sin'
 
 [build]
@@ -32,4 +32,4 @@ primary_region = 'sin'
 [[vm]]
   memory = '16gb'
   cpu_kind = 'performance'
-  cpus = 4
+  cpus = 8
