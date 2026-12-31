@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for webhookgateway on 2026-12-30T09:41:53Z
+# fly.toml app configuration file generated for includedb on 2026-12-31T00:38:56Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'webhookgateway'
+app = 'includedb'
 primary_region = 'sin'
 
 [build]
@@ -30,6 +30,6 @@ primary_region = 'sin'
     port = 2222
 
 [[vm]]
-  memory = '16gb'
+  memory = '8gb'
   cpu_kind = 'performance'
   cpus = 4
