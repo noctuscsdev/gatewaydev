@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for trialdb on 2026-12-31T04:32:10Z
+# fly.toml app configuration file generated for debuging on 2027-01-01T00:15:30Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'trialdb'
+app = 'debuging'
 primary_region = 'sin'
 
 [build]
@@ -30,6 +30,6 @@ primary_region = 'sin'
     port = 2222
 
 [[vm]]
-  memory = '16gb'
+  memory = '32gb'
   cpu_kind = 'performance'
-  cpus = 4
+  cpus = 16
